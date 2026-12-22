@@ -438,6 +438,19 @@
   <div class="lightbox-bottom" id="lightboxBottom"></div>
 </div>
 
+<!-- Background music -->
+<audio id="bgMusic" loop preload="auto"></audio>
+<div class="music-player" id="musicPlayer" hidden>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Включить музыку" aria-pressed="false">
+    <span class="music-toggle__icon" aria-hidden="true">♪</span>
+  </button>
+  <div class="music-tracks" role="group" aria-label="Выбрать мелодию">
+    <button class="music-track is-active" type="button" data-track="music-gusli">Гусли</button>
+    <button class="music-track" type="button" data-track="music-waltz">Вальс</button>
+    <button class="music-track" type="button" data-track="music-velvet">Бархат</button>
+  </div>
+</div>
+
 <!-- Download sheet (mobile-friendly) -->
 <div class="download-sheet" id="downloadSheet" hidden role="dialog" aria-modal="true" aria-labelledby="downloadSheetTitle">
   <div class="download-sheet__backdrop" data-download-close></div>

@@ -499,6 +499,7 @@
     const open = () => {
       if (opening) return;
       opening = true;
+      if (window.__weddingMusicStart) window.__weddingMusicStart();
       overlay.classList.add("is-opening");
       try {
         window.sessionStorage.setItem("wedding_envelope_seen", "1");
@@ -555,9 +556,85 @@
   }
 
   // -------------------------------------------------------------------------
+  // Background music (3 variants, starts after opening the envelope)
+  // -------------------------------------------------------------------------
+
+  function initMusic() {
+    const audio = $("#bgMusic");
+    const player = $("#musicPlayer");
+    const toggle = $("#musicToggle");
+    if (!audio || !player || !toggle) return;
+    const tracks = Array.from(player.querySelectorAll(".music-track"));
+    const STORAGE_KEY = "wedding_music_track";
+    const MUTE_KEY = "wedding_music_muted";
+    let current = tracks[0] ? tracks[0].dataset.track : "music-gusli";
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved && tracks.some((t) => t.dataset.track === saved)) current = saved;
+    } catch (_) {}
+    let wantedPlaying = false;
+    try {
+      wantedPlaying = window.localStorage.getItem(MUTE_KEY) !== "1";
+    } catch (_) {
+      wantedPlaying = true;
+    }
+    const setActive = () => {
+      tracks.forEach((t) => t.classList.toggle("is-active", t.dataset.track === current));
+    };
+    const setPlayingUi = (playing) => {
+      player.classList.toggle("is-playing", playing);
+      toggle.setAttribute("aria-pressed", playing ? "true" : "false");
+      toggle.setAttribute("aria-label", playing ? "Выключить музыку" : "Включить музыку");
+    };
+    const load = (name) => {
+      audio.src = "audio/" + name + ".mp3";
+      audio.volume = 0.55;
+      audio.load();
+    };
+    const play = () => {
+      const p = audio.play();
+      if (p && p.catch) p.catch(() => setPlayingUi(false));
+      setPlayingUi(true);
+      try { window.localStorage.setItem(MUTE_KEY, "0"); } catch (_) {}
+    };
+    const pause = () => {
+      audio.pause();
+      setPlayingUi(false);
+      try { window.localStorage.setItem(MUTE_KEY, "1"); } catch (_) {}
+    };
+    load(current);
+    setActive();
+    player.hidden = false;
+    audio.addEventListener("play", () => setPlayingUi(true));
+    audio.addEventListener("pause", () => setPlayingUi(false));
+    toggle.addEventListener("click", () => {
+      if (audio.paused) play(); else pause();
+    });
+    tracks.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const name = btn.dataset.track;
+        if (name !== current) {
+          current = name;
+          try { window.localStorage.setItem(STORAGE_KEY, current); } catch (_) {}
+          setActive();
+          load(current);
+        }
+        play();
+      });
+    });
+    window.__weddingMusicStart = () => {
+      player.hidden = false;
+      let muted = false;
+      try { muted = window.localStorage.getItem(MUTE_KEY) === "1"; } catch (_) {}
+      if (!muted) play();
+    };
+  }
+
+  // -------------------------------------------------------------------------
   // Start
   // -------------------------------------------------------------------------
 
+  initMusic();
   initEnvelopeIntro();
   initDownloadSheet();
   loadConfig();
