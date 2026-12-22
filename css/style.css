@@ -2155,6 +2155,58 @@ body.intro-lock {
   transform: scale(1.08);
 }
 
+/* ---------- Gifts & rules ---------- */
+
+.gifts-section {
+  background: linear-gradient(180deg, rgba(255, 248, 234, 0.28), rgba(239, 226, 204, 0.38));
+}
+
+.gifts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 30px);
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.gift-card {
+  position: relative;
+  padding: clamp(26px, 3.2vw, 40px) clamp(22px, 3vw, 36px);
+  text-align: center;
+  border: 1.5px solid rgba(152, 29, 35, 0.3);
+  border-radius: 26px;
+  background: rgba(255, 248, 234, 0.7);
+  box-shadow: var(--shadow);
+}
+
+.gift-flower {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 12px;
+  color: var(--red);
+}
+
+.gift-card h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.1;
+  color: var(--red);
+}
+
+.gift-card p {
+  margin-top: 12px;
+  font-size: clamp(20px, 2.1vw, 24px);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+@media (max-width: 820px) {
+  .gifts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
