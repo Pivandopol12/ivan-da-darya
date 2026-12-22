@@ -21,7 +21,7 @@
   <link rel="preload" href="fonts/yeseva-one-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="theme-velvet">
 
 <!-- SVG-спрайт: народные орнаменты -->
 <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -203,8 +203,8 @@
             <img src="img/photos/257269.webp" width="667" height="1280" alt="Иван и Дарья у белого дома в тёплом вечернем свете" fetchpriority="high">
           </div>
           <picture class="hero-arch-frame" aria-hidden="true">
-            <source srcset="img/nalichnik.webp" type="image/webp">
-            <img src="img/nalichnik.png" width="582" height="944" alt="" loading="eager" decoding="async">
+            <source srcset="img/nalichnik-gold.webp" type="image/webp">
+            <img src="img/nalichnik-gold.png" width="582" height="944" alt="" loading="eager" decoding="async">
           </picture>
         </div>
         <p class="hero-note">навсегда вместе</p>
@@ -229,11 +229,12 @@
             Скачать приглашение
           </a>
           <a class="btn btn-outline btn-small" href="img/invitation/back.png" download="priglashenie-ivan-darya-2.png">Скачать оборот</a>
+          <a class="btn btn-outline btn-small" href="img/invitation/gifts.png" download="priglashenie-ivan-darya-3.png">Подарки и «горько»</a>
           <a class="btn btn-outline btn-small" href="img/invitation/spread.png" download="priglashenie-ivan-darya-razvorot.png">Парный разворот</a>
         </div>
       </div>
 
-      <div class="invite-cards" aria-label="Лицевая и оборотная стороны приглашения">
+      <div class="invite-cards" aria-label="Стороны приглашения">
         <button class="invite-card" type="button"
           data-lightbox-group="invite"
           data-lightbox-src="img/invitation/front.webp"
@@ -245,10 +246,18 @@
         <button class="invite-card" type="button"
           data-lightbox-group="invite"
           data-lightbox-src="img/invitation/back.webp"
-          data-lightbox-title="Приглашение — одевание и ответ"
+          data-lightbox-title="Приглашение — одеяние и ответ"
           data-lightbox-download="img/invitation/back.png"
           aria-label="Открыть оборотную сторону приглашения">
           <img src="img/invitation/back.webp" width="1080" height="1920" alt="Оборот приглашения: одеяние, дата, место и пожелание" loading="lazy">
+        </button>
+        <button class="invite-card" type="button"
+          data-lightbox-group="invite"
+          data-lightbox-src="img/invitation/gifts.webp"
+          data-lightbox-title="Приглашение — подарки и «горько»"
+          data-lightbox-download="img/invitation/gifts.png"
+          aria-label="Открыть карточку про подарки и горько">
+          <img src="img/invitation/gifts.webp" width="1080" height="1920" alt="Приглашение: о подарках и про горько" loading="lazy">
         </button>
       </div>
     </div>
