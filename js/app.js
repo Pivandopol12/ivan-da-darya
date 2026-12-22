@@ -470,9 +470,66 @@
   }
 
   // -------------------------------------------------------------------------
+  // Envelope intro
+  // -------------------------------------------------------------------------
+
+  function initEnvelopeIntro() {
+    const overlay = $("#envelopeIntro");
+    if (!overlay) return;
+    const seal = $("#envelopeSeal");
+    const envelope = $("#envelope");
+    const params = new URLSearchParams(window.location.search);
+    const forceShow = params.has("envelope");
+    let seen = false;
+    try {
+      seen = window.sessionStorage.getItem("wedding_envelope_seen") === "1";
+    } catch (_) {
+      seen = false;
+    }
+    if (seen && !forceShow) {
+      overlay.hidden = true;
+      return;
+    }
+
+    overlay.hidden = false;
+    document.body.classList.add("intro-lock");
+    let opening = false;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const open = () => {
+      if (opening) return;
+      opening = true;
+      overlay.classList.add("is-opening");
+      try {
+        window.sessionStorage.setItem("wedding_envelope_seen", "1");
+      } catch (_) {
+        // приватный режим — просто откроем без запоминания
+      }
+      const fadeDelay = reduceMotion ? 30 : 1650;
+      const hideDelay = reduceMotion ? 60 : 2400;
+      window.setTimeout(() => overlay.classList.add("is-open"), fadeDelay);
+      window.setTimeout(() => {
+        overlay.hidden = true;
+        overlay.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("intro-lock");
+      }, hideDelay);
+    };
+
+    if (seal) seal.addEventListener("click", open);
+    if (envelope) envelope.addEventListener("click", open);
+    overlay.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        open();
+      }
+    });
+  }
+
+  // -------------------------------------------------------------------------
   // Start
   // -------------------------------------------------------------------------
 
+  initEnvelopeIntro();
   loadConfig();
   initLightbox();
   initRsvp();

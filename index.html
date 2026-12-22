@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Иван да Дарья — 7 августа 2027</title>
-  <meta name="description" content="Приглашаем на нашу свадьбу! 7 августа 2027, суббота, г. Козьмодемьянск, 3 микрорайон, д. 29. Подтвердите участие на сайте.">
+  <meta name="description" content="Откройте конверт с сургучной печатью — внутри приглашение на свадьбу Ивана и Дарьи. 7 августа 2027, Козьмодемьянск. Подтвердите участие на сайте.">
   <meta name="theme-color" content="#981d23">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Иван да Дарья">
   <meta property="og:title" content="Иван да Дарья — 7 августа 2027">
-  <meta property="og:description" content="Приглашаем на нашу свадьбу! 7 августа 2027, г. Козьмодемьянск. Подтвердите участие на сайте.">
-  <meta property="og:url" content="https://pivandopol12.github.io/ivan-da-darya/">
-  <meta property="og:image" content="https://pivandopol12.github.io/ivan-da-darya/img/og.jpg">
+  <meta property="og:description" content="Откройте конверт с сургучной печатью — внутри приглашение на свадьбу Ивана и Дарьи. 7 августа 2027, Козьмодемьянск. Подтвердите участие на сайте.">
+  <meta property="og:url" content="https://ivan-da-darya.ru/">
+  <meta property="og:image" content="https://ivan-da-darya.ru/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="fonts/ruslan-display-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/cormorant-infant-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/pelagy.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/yeseva-one-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -90,6 +90,52 @@
   </defs>
 </svg>
 
+<!-- Конверт-интро: открывается по нажатию на сургучную печать -->
+<div class="envelope-intro" id="envelopeIntro" role="dialog" aria-modal="true" aria-labelledby="envelopeTitle">
+  <div class="envelope-intro__pattern" aria-hidden="true"></div>
+  <div class="envelope-intro__inner">
+    <p class="envelope-intro__eyebrow">Свадебное приглашение</p>
+    <div class="envelope" id="envelope">
+      <div class="envelope__glow" aria-hidden="true"></div>
+      <div class="envelope__back" aria-hidden="true"></div>
+      <div class="envelope__letter" aria-hidden="true">
+        <div class="envelope__letter-inner">
+          <svg class="envelope__letter-flower" viewBox="0 0 100 100"><use href="#flower8"/></svg>
+          <p class="envelope__letter-date">07 · 08 · 2027</p>
+          <p class="envelope__letter-names">Иван<br><span>да</span><br>Дарья</p>
+          <p class="envelope__letter-place">Козьмодемьянск</p>
+        </div>
+      </div>
+      <div class="envelope__cover" aria-hidden="true"></div>
+      <div class="envelope__pocket" aria-hidden="true">
+        <svg class="envelope__pocket-orn" viewBox="0 0 300 130">
+          <use href="#sprig" transform="translate(26 10) scale(.62)"/>
+          <use href="#sprig" transform="translate(274 10) scale(-.62 .62)"/>
+          <use href="#flower8" transform="translate(121 20) scale(.58)"/>
+          <use href="#leaf" transform="translate(86 64) rotate(155) scale(.66)"/>
+          <use href="#leaf" transform="translate(214 64) rotate(25) scale(-.66 .66)"/>
+          <circle cx="66" cy="76" r="4" fill="currentColor"/><circle cx="234" cy="76" r="4" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="envelope__flap" aria-hidden="true">
+        <svg class="envelope__flap-orn" viewBox="0 0 220 110">
+          <use href="#flower8" transform="translate(88 8) scale(.44)"/>
+          <use href="#leaf" transform="translate(56 50) rotate(160) scale(.48)"/>
+          <use href="#leaf" transform="translate(164 50) rotate(20) scale(-.48 .48)"/>
+        </svg>
+      </div>
+      <button class="envelope__seal" id="envelopeSeal" type="button" aria-label="Открыть приглашение">
+        <span class="envelope__seal-ring" aria-hidden="true"></span>
+        <span class="envelope__seal-mono" aria-hidden="true">ИД</span>
+        <span class="envelope__seal-date" aria-hidden="true">07·08·27</span>
+      </button>
+    </div>
+    <p class="envelope-intro__hint" id="envelopeHint">Нажмите на печать, чтобы открыть конверт</p>
+    <p class="envelope-intro__title" id="envelopeTitle">Иван да Дарья <span>·</span> 07.08.2027</p>
+  </div>
+</div>
+<noscript><style>#envelopeIntro{display:none!important}</style></noscript>
+
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="#top" aria-label="Иван да Дарья — на главную">
@@ -99,8 +145,8 @@
     <nav class="nav" aria-label="Основная навигация">
       <a href="#invitation">Приглашение</a>
       <a href="#when">Когда и где</a>
-      <a href="#dress">Одевание</a>
-      <a href="#photos">Фотографии</a>
+      <a href="#format">Формат</a>
+      <a href="#dress">Одеяние</a>
       <a class="btn btn-primary btn-small" href="#rsvp">Я приду</a>
     </nav>
   </div>
@@ -153,23 +199,12 @@
 
         <div class="hero-arch">
           <div class="hero-arch-photo">
-            <img src="img/photos/257196.webp" width="667" height="1280" alt="Иван и Дарья вместе на закате у воды" fetchpriority="high">
+            <img src="img/photos/257269.webp" width="667" height="1280" alt="Иван и Дарья у белого дома в тёплом вечернем свете" fetchpriority="high">
           </div>
-          <svg class="hero-arch-frame" viewBox="0 0 600 820" aria-hidden="true">
-            <path d="M20 800 L20 270 Q20 210 75 170 L260 40 Q300 12 340 40 L525 170 Q580 210 580 270 L580 800 Z" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".62" transform="translate(300 410) scale(1.035) translate(-300 -410)" style="color:#981d23"/>
-            <path fill="#981d23" fill-rule="evenodd" d="M20 800 L20 270 Q20 210 75 170 L260 40 Q300 12 340 40 L525 170 Q580 210 580 270 L580 800 Z M62 760 L62 285 Q62 240 105 210 L275 92 Q300 74 325 92 L495 210 Q538 240 538 285 L538 760 Z"/>
-            <g fill="#f5ecdc">
-              <rect x="33" y="339" width="16" height="16" transform="rotate(45 41 347)"/><rect x="33" y="459" width="16" height="16" transform="rotate(45 41 467)"/><rect x="33" y="579" width="16" height="16" transform="rotate(45 41 587)"/><rect x="33" y="699" width="16" height="16" transform="rotate(45 41 707)"/>
-              <rect x="551" y="339" width="16" height="16" transform="rotate(45 559 347)"/><rect x="551" y="459" width="16" height="16" transform="rotate(45 559 467)"/><rect x="551" y="579" width="16" height="16" transform="rotate(45 559 587)"/><rect x="551" y="699" width="16" height="16" transform="rotate(45 559 707)"/>
-              <circle cx="41" cy="404" r="4"/><circle cx="41" cy="524" r="4"/><circle cx="41" cy="644" r="4"/>
-              <circle cx="559" cy="404" r="4"/><circle cx="559" cy="524" r="4"/><circle cx="559" cy="644" r="4"/>
-              <circle cx="107" cy="160" r="4.4"/><circle cx="133" cy="142" r="4.4"/><circle cx="159" cy="124" r="4.4"/><circle cx="185" cy="106" r="4.4"/><circle cx="211" cy="88" r="4.4"/><circle cx="237" cy="70" r="4.4"/>
-              <circle cx="493" cy="160" r="4.4"/><circle cx="467" cy="142" r="4.4"/><circle cx="441" cy="124" r="4.4"/><circle cx="415" cy="106" r="4.4"/><circle cx="389" cy="88" r="4.4"/><circle cx="363" cy="70" r="4.4"/>
-            </g>
-            <use href="#flower8" transform="translate(279 24) scale(.42)" style="color:#f5ecdc"/>
-            <circle cx="300" cy="45" r="4" fill="#f5ecdc"/>
-          </svg>
-          <div class="hero-stamp" aria-hidden="true">07.08<span>2027</span></div>
+          <picture class="hero-arch-frame" aria-hidden="true">
+            <source srcset="img/nalichnik.webp" type="image/webp">
+            <img src="img/nalichnik.png" width="582" height="944" alt="" loading="eager" decoding="async">
+          </picture>
         </div>
         <p class="hero-note">навсегда вместе</p>
       </div>
@@ -212,7 +247,7 @@
           data-lightbox-title="Приглашение — одевание и ответ"
           data-lightbox-download="img/invitation/back.png"
           aria-label="Открыть оборотную сторону приглашения">
-          <img src="img/invitation/back.webp" width="1080" height="1920" alt="Оборот приглашения: одевание, дата, место и пожелание" loading="lazy">
+          <img src="img/invitation/back.webp" width="1080" height="1920" alt="Оборот приглашения: одеяние, дата, место и пожелание" loading="lazy">
         </button>
       </div>
     </div>
@@ -259,99 +294,35 @@
     </div>
   </section>
 
+  <!-- FORMAT -->
+  <section class="section format-section" id="format" aria-labelledby="format-title">
+    <div class="container">
+      <div class="format-card">
+        <svg class="format-flower" viewBox="0 0 100 100" aria-hidden="true"><use href="#flower8"/></svg>
+        <p class="eyebrow">Важно знать</p>
+        <h2 class="section-title" id="format-title"><span class="nowrap">Наш праздник —</span><br>для взрослых</h2>
+        <p class="format-text">Мы очень любим детей и всегда рады шумным семейным встречам. Но этот вечер задумали особенным — <em>только для взрослых</em>, чтобы вы могли до конца разделить его с нами: танцевать, разговаривать и никуда не спешить.</p>
+        <p class="format-note">Пожалуйста, заранее позаботьтесь о том, с кем останутся ваши малыши.<br>Спасибо, что понимаете и поддерживаете нас!</p>
+        <img class="orn-divider orn-divider--scroll" src="img/ornaments/orn-divider-scroll.webp" alt="" width="850" height="150" loading="lazy">
+      </div>
+    </div>
+  </section>
+
   <!-- DRESS CODE -->
   <section class="section dress-section" id="dress" aria-labelledby="dress-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Дресс-код</p>
-        <h2 class="section-title" id="dress-title">Одевание</h2>
+        <p class="eyebrow">Одеяние</p>
+        <h2 class="section-title" id="dress-title">Одеяние</h2>
         <p class="section-lead">Наряжайтесь от души, лишь бы плясать не мешало!</p>
         <svg class="folk-divider folk-divider--cream" viewBox="0 0 320 40" aria-hidden="true"><use href="#divider"/></svg>
       </div>
 
       <div class="dress-layout">
         <div class="dress-poem">
-          <p>Для настроения добавьте русские мелочи: платки да бусы, броши да ленты, узорчатые пояса.</p>
-          <p class="accent">Приходите в народном стиле — так наш праздник станет ещё теплее и красивее!</p>
-          <p class="white-note">Белый цвет — один на всём пиру, только нашей невесте он к лицу! А гостям красавицам — в таких цветах приходить:</p>
+          <p>Строгого дресс-кода у нас нет — приходите так, как вам удобно, красиво и радостно.</p>
+          <p class="accent">Лишь две сказочные приметы: белый наряд в этот день — только у невесты, а чёрный оставим за тридевять земель.</p>
         </div>
-
-        <div class="dress-palette">
-          <h3>Палитра для гостей</h3>
-          <div class="swatches">
-            <div class="swatch"><i style="background:#211c1b"></i><span>чёрный</span></div>
-            <div class="swatch"><i style="background:#a51f25"></i><span>красный</span></div>
-            <div class="swatch"><i style="background:#6e1722"></i><span>бордовый</span></div>
-            <div class="swatch"><i style="background:#f1e3c9"></i><span>молочный</span></div>
-            <div class="swatch"><i style="background:#77713f"></i><span>оливковый</span></div>
-            <div class="swatch"><i style="background:#365f3d"></i><span>зелёный</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="ribbon" aria-hidden="true"></div>
-
-  <!-- GALLERY -->
-  <section class="section" id="photos" aria-labelledby="photos-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Наши моменты</p>
-        <h2 class="section-title" id="photos-title">Фотографии</h2>
-        <p class="section-lead">Немного тепла из нашей жизни</p>
-        <svg class="folk-divider" viewBox="0 0 320 40" aria-hidden="true"><use href="#divider"/></svg>
-      </div>
-
-      <div class="gallery" id="gallery">
-        <button class="gallery-item" type="button" data-lightbox-group="gallery" data-lightbox-src="img/photos/257196.webp" data-lightbox-title="У воды" aria-label="Открыть фото: У воды">
-          <img src="img/photos/257196.webp" width="667" height="1280" alt="Иван и Дарья на закате у воды" loading="lazy">
-          <span class="gallery-caption">У воды</span>
-        </button>
-        <button class="gallery-item" type="button" data-lightbox-group="gallery" data-lightbox-src="img/photos/257175.webp" data-lightbox-title="В золотом зеркале" aria-label="Открыть фото: В золотом зеркале">
-          <img src="img/photos/257175.webp" width="960" height="1280" alt="Иван и Дарья в отражении золотого зеркала" loading="lazy">
-          <span class="gallery-caption">В золотом зеркале</span>
-        </button>
-        <button class="gallery-item" type="button" data-lightbox-group="gallery" data-lightbox-src="img/photos/257179.webp" data-lightbox-title="В белых цветах" aria-label="Открыть фото: В белых цветах">
-          <img src="img/photos/257179.webp" width="960" height="1280" alt="Иван и Дарья целуются на фоне белых цветов" loading="lazy">
-          <span class="gallery-caption">В белых цветах</span>
-        </button>
-        <button class="gallery-item" type="button" data-lightbox-group="gallery" data-lightbox-src="img/photos/257180.webp" data-lightbox-title="Под огнями" aria-label="Открыть фото: Под огнями">
-          <img src="img/photos/257180.webp" width="854" height="1280" alt="Иван и Дарья целуются под тёплыми огнями" loading="lazy">
-          <span class="gallery-caption">Под огнями</span>
-        </button>
-        <button class="gallery-item" type="button" data-lightbox-group="gallery" data-lightbox-src="img/photos/257176.webp" data-lightbox-title="Синий вечер" aria-label="Открыть фото: Синий вечер">
-          <img src="img/photos/257176.webp" width="600" height="800" alt="Иван и Дарья на набережной синим вечером" loading="lazy">
-          <span class="gallery-caption">Синий вечер</span>
-        </button>
-        <button class="gallery-item" type="button" data-lightbox-group="gallery" data-lightbox-src="img/photos/257178.webp" data-lightbox-title="В цвету" aria-label="Открыть фото: В цвету">
-          <img src="img/photos/257178.webp" width="704" height="939" alt="Иван и Дарья под цветущим деревом" loading="lazy">
-          <span class="gallery-caption">В цвету</span>
-        </button>
-        <button class="gallery-item" type="button" data-lightbox-group="gallery" data-lightbox-src="img/photos/257177.webp" data-lightbox-title="Чёрно-белое" aria-label="Открыть фото: Чёрно-белое">
-          <img src="img/photos/257177.webp" width="600" height="800" alt="Чёрно-белое фото Ивана и Дарьи под аркой" loading="lazy">
-          <span class="gallery-caption">Чёрно-белое</span>
-        </button>
-        <button class="gallery-item" type="button" data-lightbox-group="gallery" data-lightbox-src="img/photos/257184.webp" data-lightbox-title="Поле" aria-label="Открыть фото: Поле">
-          <img src="img/photos/257184.webp" width="960" height="1280" alt="Иван и Дарья в поле с белыми цветами" loading="lazy">
-          <span class="gallery-caption">Поле</span>
-        </button>
-        <button class="gallery-item" type="button" data-lightbox-group="gallery" data-lightbox-src="img/photos/257185.webp" data-lightbox-title="Зимний вечер" aria-label="Открыть фото: Зимний вечер">
-          <img src="img/photos/257185.webp" width="960" height="1280" alt="Иван и Дарья зимой вечером" loading="lazy">
-          <span class="gallery-caption">Зимний вечер</span>
-        </button>
-        <button class="gallery-item" type="button" data-lightbox-group="gallery" data-lightbox-src="img/photos/257181.webp" data-lightbox-title="Тёплый кадр" aria-label="Открыть фото: Тёплый кадр">
-          <img src="img/photos/257181.webp" width="960" height="1280" alt="Иван и Дарья в шапках на прогулке" loading="lazy">
-          <span class="gallery-caption">Тёплый кадр</span>
-        </button>
-        <button class="gallery-item" type="button" data-lightbox-group="gallery" data-lightbox-src="img/photos/257186.webp" data-lightbox-title="Мы" aria-label="Открыть фото: Мы">
-          <img src="img/photos/257186.webp" width="960" height="1280" alt="Иван и Дарья в забавных очках" loading="lazy">
-          <span class="gallery-caption">Мы</span>
-        </button>
-        <button class="gallery-item" type="button" data-lightbox-group="gallery" data-lightbox-src="img/photos/257182.webp" data-lightbox-title="Фотоплёнка" aria-label="Открыть фото: Фотоплёнка">
-          <img src="img/photos/257182.webp" width="960" height="1280" alt="Фотоплёнка с кадрами Ивана и Дарьи" loading="lazy">
-          <span class="gallery-caption">Фотоплёнка</span>
-        </button>
       </div>
     </div>
   </section>
@@ -365,7 +336,7 @@
         <p class="eyebrow">Будьте с нами</p>
         <h2 class="section-title" id="rsvp-title">Ответьте на приглашение</h2>
         <p class="section-lead">Будем счастливы видеть вас на нашей свадьбе!<br>Пожалуйста, отметьтесь, чтобы мы всё подготовили.</p>
-        <svg class="folk-divider" viewBox="0 0 320 40" aria-hidden="true"><use href="#divider"/></svg>
+        <img class="orn-divider" src="img/ornaments/orn-divider-floral.webp" alt="" width="755" height="175" loading="lazy">
       </div>
 
             <!-- RSVP-CARD-START -->
@@ -384,6 +355,11 @@
             height="720"
             loading="lazy"></iframe>
         </div>
+        <div class="yandex-form-mobile-cta">
+          <p>Подтвердите участие</p>
+          <a class="btn btn-primary" href="https://forms.yandex.ru/u/6b2a7ad328697b63e05e9809" target="_blank" rel="noopener noreferrer">Заполнить форму</a>
+          <span>Откроется в Яндекс Формах — это займёт меньше минуты.</span>
+        </div>
         <p class="yandex-form-fallback">
           <a class="btn btn-outline btn-small" href="https://forms.yandex.ru/u/6b2a7ad328697b63e05e9809" target="_blank" rel="noopener noreferrer">Открыть форму в новом окне</a>
           <span>Ответы видите только вы — в разделе «Ответы» Яндекс Форм.</span>
@@ -397,10 +373,13 @@
 
 <footer class="site-footer">
   <div class="container">
+    <img class="footer-vine footer-vine--l" src="img/ornaments/orn-vine-gold.webp" alt="" width="160" height="990" loading="lazy">
+    <img class="footer-vine footer-vine--r" src="img/ornaments/orn-vine-gold.webp" alt="" width="160" height="990" loading="lazy">
     <svg class="footer-flower" viewBox="0 0 100 100" aria-hidden="true"><use href="#flower8"/></svg>
     <p class="footer-names">Иван да Дарья</p>
     <p class="footer-date">07 · 08 · 2027 · Козьмодемьянск</p>
     <p class="footer-note">Будем счастливы видеть вас на нашей свадьбе!</p>
+    <img class="footer-orn" src="img/ornaments/orn-divider-floral-gold.webp" alt="" width="755" height="175" loading="lazy">
     <div class="footer-bottom">
       <span>С любовью, Иван и Дарья</span>
       <span>07 · 08 · 2027</span>
