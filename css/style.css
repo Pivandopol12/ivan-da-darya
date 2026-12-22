@@ -2977,3 +2977,19 @@ body.theme-velvet .envelope__seal {
 }
 body.theme-velvet .envelope-intro__hint { color: var(--v-gold-light); }
 body.theme-velvet .envelope-intro__title { color: var(--v-cream); }
+
+
+/* Download sheet */
+.download-sheet{position:fixed;inset:0;z-index:520;display:grid;place-items:center;padding:18px}
+.download-sheet[hidden]{display:none!important}
+.download-sheet__backdrop{position:absolute;inset:0;background:rgba(18,2,5,.78);backdrop-filter:blur(4px)}
+.download-sheet__panel{position:relative;z-index:1;width:min(560px,100%);max-height:92vh;overflow:auto;padding:26px 22px 24px;text-align:center;color:#3a1810;background:#f7ead2;border:2px solid #d8b56a;border-radius:22px;box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.download-sheet__close{position:absolute;right:12px;top:12px;width:36px;height:36px;border:1.5px solid rgba(141,23,32,.35);border-radius:50%;background:transparent;color:#8d1720;font-size:18px;line-height:1;cursor:pointer}
+.download-sheet__panel h3{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,5vw,38px);line-height:1.05;color:#8d1720}
+.download-sheet__hint{margin:10px auto 0;max-width:440px;font-size:17px;line-height:1.38;color:#5a3a2c}
+.download-sheet__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.download-sheet__item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 8px 10px;border:1.5px solid rgba(216,181,106,.85);border-radius:14px;background:#fffaf0;text-decoration:none;color:#8d1720;font-size:15px;line-height:1.2}
+.download-sheet__item img{width:100%;height:auto;aspect-ratio:1080/1920;object-fit:cover;border-radius:8px;display:block}
+.download-sheet__item span{padding:0 2px}
+.download-sheet__zip{margin:18px auto 0}
+@media (max-width:480px){.download-sheet{padding:0;align-items:end}.download-sheet__panel{width:100%;border-radius:22px 22px 0 0;max-height:88vh;padding:24px 16px 22px}}

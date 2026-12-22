@@ -526,10 +526,40 @@
   }
 
   // -------------------------------------------------------------------------
+  // Download sheet (mobile-friendly download of invitation cards)
+  // -------------------------------------------------------------------------
+
+  function initDownloadSheet() {
+    const btn = $("#downloadAllBtn");
+    const sheet = $("#downloadSheet");
+    if (!btn || !sheet) return;
+    const isMobile =
+      /Android|iPhone|iPad|iPod|Telegram|WhatsApp/i.test(navigator.userAgent || "") ||
+      (window.matchMedia && window.matchMedia("(max-width: 760px)").matches);
+    const close = () => {
+      sheet.hidden = true;
+      document.body.classList.remove("intro-lock");
+    };
+    btn.addEventListener("click", (event) => {
+      if (!isMobile) return;
+      event.preventDefault();
+      sheet.hidden = false;
+      document.body.classList.add("intro-lock");
+    });
+    sheet.addEventListener("click", (event) => {
+      if (event.target.closest("[data-download-close]")) close();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !sheet.hidden) close();
+    });
+  }
+
+  // -------------------------------------------------------------------------
   // Start
   // -------------------------------------------------------------------------
 
   initEnvelopeIntro();
+  initDownloadSheet();
   loadConfig();
   initLightbox();
   initRsvp();
