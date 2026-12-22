@@ -530,14 +530,19 @@
   // -------------------------------------------------------------------------
 
   function initDownloadSheet() {
-    const btn = $("#downloadSheetOpen");
+    const btn = $("#downloadAllBtn");
     const sheet = $("#downloadSheet");
     if (!btn || !sheet) return;
+    const isMobile =
+      /Android|iPhone|iPad|iPod|Telegram|WhatsApp/i.test(navigator.userAgent || "") ||
+      (window.matchMedia && window.matchMedia("(max-width: 760px)").matches);
     const close = () => {
       sheet.hidden = true;
       document.body.classList.remove("intro-lock");
     };
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (event) => {
+      if (!isMobile) return;
+      event.preventDefault();
       sheet.hidden = false;
       document.body.classList.add("intro-lock");
     });

@@ -2993,7 +2993,3 @@ body.theme-velvet .envelope-intro__title { color: var(--v-cream); }
 .download-sheet__item span{padding:0 2px}
 .download-sheet__zip{margin:18px auto 0}
 @media (max-width:480px){.download-sheet{padding:0;align-items:end}.download-sheet__panel{width:100%;border-radius:22px 22px 0 0;max-height:88vh;padding:24px 16px 22px}}
-
-
-.invite-more-btn{display:inline-block;margin-top:14px;padding:0;border:0;background:none;color:var(--v-gold-light, #f0d69c);font-family:var(--font-ui);font-size:14px;line-height:1.3;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85}
-.invite-more-btn:hover{opacity:1;color:var(--v-cream, #f7ead2)}
