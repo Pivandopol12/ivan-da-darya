@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ivan & Darya//Wedding//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wedding-ivan-darya-20270807@github.io
+DTSTAMP:20261222T135220Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
+SUMMARY:Свадьба Ивана и Дарьи
+LOCATION:г. Козьмодемьянск\, 3 микрорайон\, д. 29
+DESCRIPTION:Приглашаем на нашу свадьбу! 7 августа 2027\, Козьмодемьянск\, 3 микрорайон\, д. 29.
+END:VEVENT
+END:VCALENDAR

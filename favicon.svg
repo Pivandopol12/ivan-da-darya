@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#f5ecdc"/>
+  <g fill="#981d23">
+    <path d="M50 50 C 37 36 36 15 50 5 C 64 15 63 36 50 50 Z"/>
+    <path d="M50 50 C 37 36 36 15 50 5 C 64 15 63 36 50 50 Z" transform="rotate(45 50 50)"/>
+    <path d="M50 50 C 37 36 36 15 50 5 C 64 15 63 36 50 50 Z" transform="rotate(90 50 50)"/>
+    <path d="M50 50 C 37 36 36 15 50 5 C 64 15 63 36 50 50 Z" transform="rotate(135 50 50)"/>
+    <path d="M50 50 C 37 36 36 15 50 5 C 64 15 63 36 50 50 Z" transform="rotate(180 50 50)"/>
+    <path d="M50 50 C 37 36 36 15 50 5 C 64 15 63 36 50 50 Z" transform="rotate(225 50 50)"/>
+    <path d="M50 50 C 37 36 36 15 50 5 C 64 15 63 36 50 50 Z" transform="rotate(270 50 50)"/>
+    <path d="M50 50 C 37 36 36 15 50 5 C 64 15 63 36 50 50 Z" transform="rotate(315 50 50)"/>
+  </g>
+  <g fill="#f5ecdc">
+    <path d="M50 50 C 44 44 44 32 50 27 C 56 32 56 44 50 50 Z" transform="rotate(45 50 50)"/>
+    <path d="M50 50 C 44 44 44 32 50 27 C 56 32 56 44 50 50 Z" transform="rotate(90 50 50)"/>
+    <path d="M50 50 C 44 44 44 32 50 27 C 56 32 56 44 50 50 Z" transform="rotate(135 50 50)"/>
+    <path d="M50 50 C 44 44 44 32 50 27 C 56 32 56 44 50 50 Z" transform="rotate(180 50 50)"/>
+    <path d="M50 50 C 44 44 44 32 50 27 C 56 32 56 44 50 50 Z" transform="rotate(225 50 50)"/>
+    <path d="M50 50 C 44 44 44 32 50 27 C 56 32 56 44 50 50 Z" transform="rotate(270 50 50)"/>
+    <path d="M50 50 C 44 44 44 32 50 27 C 56 32 56 44 50 50 Z" transform="rotate(315 50 50)"/>
+  </g>
+  <circle cx="50" cy="50" r="8" fill="#981d23"/>
+  <circle cx="50" cy="50" r="3.6" fill="#f5ecdc"/>
+</svg>
